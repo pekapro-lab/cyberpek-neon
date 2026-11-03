@@ -8,7 +8,7 @@ import { buildShip } from './ships.js';
 import { buildTrack, frameAt, curvAt, HALF } from './track.js';
 import { Sfx, Music } from './audio.js';
 
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 const KMH = 0.2; // unidades/s por km/h (escala 0.2: cifras creíbles, misma sensación)
 const $ = id => document.getElementById(id);
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -101,6 +101,8 @@ function makeRacer(ship, pilot, name, isPlayer, grid) {
 function startRace() {
   if (track) { scene.remove(track.group); track.group.traverse(o => { o.geometry?.dispose(); }); }
   racers.forEach(r => { scene.remove(r.mesh); scene.remove(r.trail); });
+  // la nave giratoria del menú no debe quedarse aparcada en la pista (fallo 0.3.0)
+  if (preview) { scene.remove(preview); preview = null; }
   const def = TRACKS.find(t => t.id === cfg.track);
   track = buildTrack(def, quality); scene.add(track.group);
   skyMat.uniforms.c1.value.set(def.sky1); skyMat.uniforms.c2.value.set(def.sky2); skyMat.uniforms.c3.value.set(def.hor);
@@ -348,7 +350,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sta
 
 // ---------- Bucle ----------
 const clock = new THREE.Clock(); let fpsAcc = 0, fpsN = 0, lowFpsT = 0, time = 0;
-window.__cp = { get state() { return state; }, get player() { return player; }, get racers() { return racers; }, get track() { return track; }, get quality() { return quality; }, start: () => { music.unlock(); startRace(); }, fps: 0, auto: false };
+window.__cp = { get state() { return state; }, get scene() { return scene; }, get preview() { return preview; }, get player() { return player; }, get racers() { return racers; }, get track() { return track; }, get quality() { return quality; }, start: () => { music.unlock(); startRace(); }, fps: 0, auto: false };
 function loop() {
   requestAnimationFrame(loop);
   const TS = +(params.get('ts') || 1); const dt0 = Math.min(clock.getDelta(), 1 / 20); time += dt0; const dt = dt0;

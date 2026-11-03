@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CyberPek Neón</string>
+    <string name="title_activity_main">CyberPek Neón</string>
+    <string name="package_name">com.pekapro.cyberpek</string>
+    <string name="custom_url_scheme">com.pekapro.cyberpek</string>
+</resources>

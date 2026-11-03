@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#060710">
+<title>CyberPek Neón</title><link rel="stylesheet" href="./src/style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="menu" class="screen"></div>
+<div id="hud" class="hidden">
+ <div id="tl"><div id="pos">1/6</div><div id="lap">VUELTA 1/3</div><div id="time">0:00.00</div></div>
+ <div id="tr"><div id="spd">0</div><div class="u">KM/H</div>
+  <div class="bar"><i id="boostbar"></i><span>TURBO</span></div><div class="bar sh"><i id="shieldbar"></i><span>ESCUDO</span></div></div>
+ <div id="msg"></div>
+ <button id="pause" aria-label="Pausa">II</button>
+ <div id="touch"><div class="lr"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+  <div class="act"><button data-k="shield" class="b-sh">ESCUDO</button><button data-k="brake" class="b-br">FRENO</button><button data-k="boost" class="b-bo">TURBO</button></div></div>
+</div>
+<script type="module" src="./src/main.js"></script></body></html>
